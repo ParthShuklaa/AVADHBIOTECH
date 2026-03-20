@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Avadh Biotech — Pharmaceutical Manufacturers, Ghaziabad</title>
+<meta name="description" content="Avadh Biotech — Manufacturer of allopathic pharmaceutical preparations. Located in Siddique Nagar, Ghaziabad, Uttar Pradesh. MSME registered micro enterprise." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --forest: #1A3D2B;
+    --forest-mid: #2C5F3F;
+    --forest-light: #3D7A52;
+    --sage: #7AAB8A;
+    --sage-pale: #C8DDD0;
+    --mint: #E8F4EE;
+    --white: #FAFCFB;
+    --cream: #F2F7F4;
+    --text: #1A2E22;
+    --text-mid: #3D5445;
+    --text-dim: #7A9485;
+    --border: rgba(26,61,43,0.1);
+    --border-strong: rgba(26,61,43,0.2);
+    --gold: #B8973A;
+    --gold-light: #D4B560;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── Molecule pattern background ── */
+  .mol-bg {
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(26,61,43,0.06) 1px, transparent 0);
+    background-size: 32px 32px;
+    pointer-events: none; z-index: 0;
+  }
+
+  .orb {
+    position: fixed; border-radius: 50%;
+    filter: blur(100px); pointer-events: none; z-index: 0;
+  }
+  .orb-1 { width: 600px; height: 600px; background: rgba(122,171,138,0.12); top: -200px; right: -100px; }
+  .orb-2 { width: 400px; height: 400px; background: rgba(26,61,43,0.06); bottom: 0; left: -100px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    background: rgba(250,252,251,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-mark {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600; color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .nav-brand-text { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--forest); letter-spacing: 0.02em; }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 0.82rem; font-weight: 500; color: var(--text-dim); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--forest); }
+
+  .nav-cta {
+    background: var(--forest); color: #fff;
+    padding: 9px 22px; border-radius: 6px;
+    font-size: 0.82rem; font-weight: 500; text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--forest-mid); transform: translateY(-1px); }
+
+  /* ── WRAPPER ── */
+  .wrapper { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 420px;
+    align-items: center; gap: 64px;
+    padding-top: 68px;
+  }
+
+  .hero-left { animation: fadeUp 0.7s ease both; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--mint); border: 1px solid var(--sage-pale);
+    border-radius: 100px; padding: 6px 14px;
+    font-size: 0.75rem; font-weight: 500; color: var(--forest-mid);
+    letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--forest-light); animation: pulse 2s infinite; }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 500; line-height: 1.08;
+    letter-spacing: -0.01em; color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .hero-title em { font-style: italic; color: var(--forest-light); }
+
+  .hero-sub {
+    font-size: 1rem; color: var(--text-dim); font-weight: 400;
+    margin-bottom: 24px; letter-spacing: 0.02em;
+  }
+
+  .hero-desc {
+    font-size: 1rem; color: var(--text-mid); font-weight: 300;
+    line-height: 1.85; max-width: 500px; margin-bottom: 40px;
+  }
+
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--forest); color: #fff;
+    padding: 13px 28px; border-radius: 7px;
+    font-weight: 500; font-size: 0.9rem; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--forest-mid); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border-strong); color: var(--text-mid);
+    padding: 13px 28px; border-radius: 7px;
+    font-weight: 400; font-size: 0.9rem; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--forest); color: var(--forest); transform: translateY(-2px); }
+
+  /* ── Hero info card ── */
+  .hero-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 4px 40px rgba(26,61,43,0.08);
+    animation: fadeUp 0.85s ease 0.15s both;
+  }
+
+  .hero-card-top {
+    background: var(--forest);
+    padding: 32px 28px;
+    position: relative; overflow: hidden;
+  }
+  .hero-card-top::before {
+    content: '⬡';
+    position: absolute; right: -20px; top: -20px;
+    font-size: 120px; color: rgba(255,255,255,0.04);
+    line-height: 1;
+  }
+  .hct-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .hct-name { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 500; color: #fff; margin-bottom: 4px; }
+  .hct-type { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+
+  .hero-card-body { padding: 24px 28px; }
+
+  .info-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-key { font-size: 0.75rem; color: var(--text-dim); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .info-val { font-size: 0.85rem; color: var(--text); font-weight: 400; text-align: right; max-width: 55%; }
+
+  .msme-badge {
+    margin-top: 20px;
+    background: var(--mint); border: 1px solid var(--sage-pale);
+    border-radius: 8px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .msme-icon { font-size: 18px; }
+  .msme-text { font-size: 0.8rem; color: var(--forest-mid); font-weight: 500; line-height: 1.4; }
+
+  /* ── Sections ── */
+  section { padding: 96px 0; }
+
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--forest-light); margin-bottom: 14px;
+  }
+  .section-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--forest-light); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500; line-height: 1.15; color: var(--forest); margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--forest-light); }
+
+  .section-sub { font-size: 0.98rem; color: var(--text-dim); font-weight: 300; max-width: 520px; line-height: 1.75; margin-bottom: 56px; }
+
+  .divider { height: 1px; background: var(--border); }
+
+  /* ── About ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+
+  .about-text p { font-size: 0.98rem; color: var(--text-mid); font-weight: 300; line-height: 1.85; margin-bottom: 20px; }
+
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .about-stat {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .about-stat:hover { border-color: var(--sage); transform: translateY(-2px); }
+  .about-stat-val { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 500; color: var(--forest); line-height: 1; margin-bottom: 4px; }
+  .about-stat-label { font-size: 0.78rem; color: var(--text-dim); font-weight: 400; }
+
+  /* ── Products ── */
+  #products { background: var(--cream); }
+
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .product-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 24px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+    animation: fadeUp 0.6s ease both;
+  }
+  .product-card:hover {
+    border-color: var(--sage); transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(26,61,43,0.08);
+  }
+  .product-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--forest), var(--forest-light));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .product-card:hover::before { opacity: 1; }
+
+  .product-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--mint); border: 1px solid var(--sage-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 16px;
+  }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--forest); margin-bottom: 8px; }
+  .product-desc { font-size: 0.84rem; color: var(--text-dim); line-height: 1.7; font-weight: 300; }
+  .product-tag { display: inline-block; margin-top: 14px; font-size: 0.72rem; background: var(--mint); border: 1px solid var(--sage-pale); border-radius: 100px; padding: 3px 10px; color: var(--forest-mid); font-weight: 500; }
+
+  /* ── Why us ── */
+  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+  .why-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px;
+    display: flex; gap: 18px; align-items: flex-start;
+    transition: border-color 0.2s, transform 0.2s;
+    animation: fadeUp 0.6s ease both;
+  }
+  .why-card:hover { border-color: var(--sage); transform: translateY(-2px); }
+
+  .why-icon {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    background: var(--forest); display: flex; align-items: center;
+    justify-content: center; font-size: 18px;
+  }
+  .why-title { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; color: var(--forest); margin-bottom: 6px; }
+  .why-desc { font-size: 0.84rem; color: var(--text-dim); line-height: 1.7; font-weight: 300; }
+
+  /* ── Compliance strip ── */
+  .compliance-strip {
+    background: var(--forest); border-radius: 20px;
+    padding: 48px 56px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 40px; align-items: center;
+    margin: 0 0 96px;
+  }
+  .cs-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; color: #fff; margin-bottom: 10px; }
+  .cs-sub { font-size: 0.9rem; color: rgba(255,255,255,0.6); font-weight: 300; line-height: 1.6; max-width: 480px; }
+  .cs-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+  .cs-badge {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; padding: 12px 20px;
+    text-align: center;
+  }
+  .cs-badge-val { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: #fff; }
+  .cs-badge-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+
+  /* ── Contact ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+
+  .contact-info-block { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 22px;
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none; transition: border-color 0.2s, transform 0.15s;
+  }
+  .contact-card:hover { border-color: var(--sage); transform: translateX(4px); }
+  .contact-card-icon { font-size: 20px; flex-shrink: 0; }
+  .contact-card-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; margin-bottom: 2px; }
+  .contact-card-val { font-size: 0.88rem; color: var(--text); }
+
+  .enquiry-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fg { display: flex; flex-direction: column; gap: 5px; }
+  .fg label { font-size: 0.75rem; font-weight: 500; color: var(--text-dim); letter-spacing: 0.05em; text-transform: uppercase; }
+  .fg input, .fg textarea, .fg select {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 8px; padding: 11px 14px;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--sage); }
+  .fg textarea { resize: vertical; min-height: 110px; }
+
+  /* ── Footer ── */
+  footer { background: var(--forest); padding: 56px 0 32px; }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; color: #fff; margin-bottom: 10px; }
+  .footer-brand-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.7; font-weight: 300; max-width: 260px; }
+  .footer-col-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { font-size: 0.84rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+  .footer-msme { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+  .product-card:nth-child(1) { animation-delay: 0.05s; }
+  .product-card:nth-child(2) { animation-delay: 0.12s; }
+  .product-card:nth-child(3) { animation-delay: 0.19s; }
+  .product-card:nth-child(4) { animation-delay: 0.26s; }
+  .product-card:nth-child(5) { animation-delay: 0.33s; }
+  .product-card:nth-child(6) { animation-delay: 0.40s; }
+
+  .why-card:nth-child(1) { animation-delay: 0.05s; }
+  .why-card:nth-child(2) { animation-delay: 0.12s; }
+  .why-card:nth-child(3) { animation-delay: 0.19s; }
+  .why-card:nth-child(4) { animation-delay: 0.26s; }
+
+  @media (max-width: 960px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 100px 0 48px; min-height: auto; }
+    .hero-card { max-width: 420px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .compliance-strip { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mol-bg"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo-mark">AB</div>
+    <span class="nav-brand-text">Avadh Biotech</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#compliance">Compliance</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Enquire Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrapper" style="display:contents">
+    <div style="position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center;min-height:100vh;padding-top:68px" id="hero-inner">
+
+      <div class="hero-left">
+        <div class="hero-badge"><span class="hero-badge-dot"></span>MSME Registered · Uttar Pradesh</div>
+        <h1 class="hero-title">Avadh<br /><em>Biotech</em></h1>
+        <p class="hero-sub">Pharmaceutical Manufacturer · Ghaziabad, U.P.</p>
+        <p class="hero-desc">
+          A trusted manufacturer of allopathic pharmaceutical preparations, serving the healthcare sector from Siddique Nagar, Ghaziabad. Committed to quality, compliance, and advancing accessible medicine across India.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn-primary">Explore Products →</a>
+          <a href="#contact" class="btn-outline">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <div class="hct-label">Organisation Profile</div>
+          <div class="hct-name">Avadh Biotech</div>
+          <div class="hct-type">Proprietorship · Micro Enterprise</div>
+        </div>
+        <div class="hero-card-body">
+          <div class="info-row">
+            <span class="info-key">Incorporated</span>
+            <span class="info-val">05 May 2021</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Commenced Operations</span>
+            <span class="info-val">05 May 2022</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Major Activity</span>
+            <span class="info-val">Manufacturing — Pharmaceuticals</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">NIC Classification</span>
+            <span class="info-val">Manufacture of Allopathic Pharmaceutical Preparations</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Location</span>
+            <span class="info-val">Siddique Nagar, Ghaziabad, UP — 201001</span>
+          </div>
+          <div class="msme-badge">
+            <span class="msme-icon">🏛️</span>
+            <div class="msme-text">MSME Registered · Micro Enterprise (2021–22)<br />Udyam Registration Active</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrapper">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-eyebrow">Who We Are</div>
+        <h2 class="section-title">Rooted in <em>Science,</em><br />Driven by Purpose</h2>
+        <p>Avadh Biotech is a Ghaziabad-based pharmaceutical manufacturer specialising in allopathic pharmaceutical preparations. Founded in May 2021, the firm brings focused expertise to the manufacture of medicinal and chemical preparations that meet stringent quality benchmarks.</p>
+        <p>Operating from Siddique Nagar, Uttar Pradesh, we serve distributors, healthcare providers, and institutional buyers across the region. As a registered MSME, we combine the agility of a focused enterprise with the rigour of regulated pharmaceutical manufacturing.</p>
+        <p>Our mission is simple: produce reliable, effective pharmaceutical preparations that improve patient outcomes and strengthen the healthcare supply chain in India.</p>
+      </div>
+      <div>
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="about-stat-val">4+</div>
+            <div class="about-stat-label">Years in Operation</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-val">UP</div>
+            <div class="about-stat-label">Uttar Pradesh Based</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-val">GZB</div>
+            <div class="about-stat-label">Ghaziabad Unit</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-val">MSME</div>
+            <div class="about-stat-label">Govt. Registered</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="wrapper">
+    <div class="section-eyebrow">Our Range</div>
+    <h2 class="section-title">Pharmaceutical <em>Preparations</em></h2>
+    <p class="section-sub">We manufacture a focused range of allopathic preparations, prioritising efficacy, safety, and shelf stability across our product lines.</p>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-icon">💊</div>
+        <div class="product-name">Oral Solid Dosage Forms</div>
+        <p class="product-desc">Tablets and capsules manufactured under controlled conditions with precise dosage formulations for consistent therapeutic outcomes.</p>
+        <span class="product-tag">Allopathic</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🧴</div>
+        <div class="product-name">Liquid Preparations</div>
+        <p class="product-desc">Syrups, suspensions, and oral solutions formulated for rapid absorption and patient compliance across age groups.</p>
+        <span class="product-tag">Pharma</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🔬</div>
+        <div class="product-name">Medicinal Chemical Preparations</div>
+        <p class="product-desc">Precision-formulated medicinal chemical compounds manufactured in compliance with pharmacopoeial standards.</p>
+        <span class="product-tag">Chemical</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🌿</div>
+        <div class="product-name">Botanical Medicinal Products</div>
+        <p class="product-desc">Preparations incorporating botanical actives, formulated to pharmacopoeial specifications for quality consistency.</p>
+        <span class="product-tag">Botanical</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🏥</div>
+        <div class="product-name">Institutional Supply</div>
+        <p class="product-desc">Bulk and institutional packaging for hospitals, clinics, and healthcare distributors across Uttar Pradesh and NCR.</p>
+        <span class="product-tag">B2B</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">📦</div>
+        <div class="product-name">Contract Manufacturing</div>
+        <p class="product-desc">Third-party and contract manufacturing services for pharmaceutical brands seeking reliable local production capability.</p>
+        <span class="product-tag">Contract Mfg.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="wrapper">
+    <div class="section-eyebrow">Why Avadh Biotech</div>
+    <h2 class="section-title">Quality You Can <em>Rely On</em></h2>
+    <p class="section-sub">We combine manufacturing discipline with a deep commitment to the quality standards that the pharmaceutical industry demands.</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">✅</div>
+        <div>
+          <div class="why-title">MSME Certified</div>
+          <p class="why-desc">Registered under India's MSME framework, ensuring structured governance, regulatory accountability, and credibility in B2B engagements.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏭</div>
+        <div>
+          <div class="why-title">Dedicated Manufacturing Unit</div>
+          <p class="why-desc">Our Siddique Nagar facility is purpose-built for allopathic pharmaceutical production with dedicated process controls and quality checks.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📋</div>
+        <div>
+          <div class="why-title">Regulatory Compliance</div>
+          <p class="why-desc">Operations aligned with applicable pharmaceutical manufacturing regulations under the Drugs &amp; Cosmetics Act and state licensing requirements.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <div>
+          <div class="why-title">Local Expertise, Regional Reach</div>
+          <p class="why-desc">Deep knowledge of the UP pharmaceutical supply chain with established networks across Ghaziabad, NCR, and broader Uttar Pradesh markets.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE STRIP -->
+<div class="wrapper" id="compliance">
+  <div class="compliance-strip">
+    <div>
+      <div class="cs-title">Registered &amp; Compliant</div>
+      <p class="cs-sub">Avadh Biotech operates with full regulatory registrations under India's MSME and pharmaceutical manufacturing framework, providing partners with confidence in our legitimacy and operational standards.</p>
+    </div>
+    <div class="cs-badges">
+      <div class="cs-badge">
+        <div class="cs-badge-val">2021</div>
+        <div class="cs-badge-label">Incorporated</div>
+      </div>
+      <div class="cs-badge">
+        <div class="cs-badge-val">MSME</div>
+        <div class="cs-badge-label">Registered</div>
+      </div>
+      <div class="cs-badge">
+        <div class="cs-badge-val">UP</div>
+        <div class="cs-badge-label">State Licensed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:0">
+  <div class="wrapper">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Enquiries &amp; <em>Partnerships</em></h2>
+    <p class="section-sub">Reach out for product enquiries, distribution partnerships, contract manufacturing discussions, or any business queries.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info-block">
+        <div class="contact-card" style="cursor:default">
+          <span class="contact-card-icon">📍</span>
+          <div>
+            <div class="contact-card-label">Registered Office</div>
+            <div class="contact-card-val">Siddique Nagar, Ghaziabad,<br />Uttar Pradesh — 201001</div>
+          </div>
+        </div>
+        <div class="contact-card" style="cursor:default">
+          <span class="contact-card-icon">🏭</span>
+          <div>
+            <div class="contact-card-label">Manufacturing Unit</div>
+            <div class="contact-card-val">Siddique Nagar, Ghaziabad, UP</div>
+          </div>
+        </div>
+        <a href="mailto:info@avadhbiotech.com" class="contact-card">
+          <span class="contact-card-icon">✉️</span>
+          <div>
+            <div class="contact-card-label">Email</div>
+            <div class="contact-card-val">info@avadhbiotech.com</div>
+          </div>
+        </a>
+        <a href="tel:+919999000000" class="contact-card">
+          <span class="contact-card-icon">📞</span>
+          <div>
+            <div class="contact-card-label">Phone</div>
+            <div class="contact-card-val">+91 99990 00000</div>
+          </div>
+        </a>
+
+        <!-- Google Maps embed placeholder -->
+        <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);height:180px;background:var(--cream);display:flex;align-items:center;justify-content:center;">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.5!2d77.4538!3d28.6692!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSiddique+Nagar%2C+Ghaziabad!5e0!3m2!1sen!2sin!4v1"
+            width="100%" height="180" style="border:0;display:block;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+      <form class="enquiry-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="fg"><label>Name</label><input type="text" placeholder="Your full name" required /></div>
+          <div class="fg"><label>Company</label><input type="text" placeholder="Organisation name" /></div>
+        </div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com" required /></div>
+        <div class="fg">
+          <label>Enquiry Type</label>
+          <select>
+            <option>Product Enquiry</option>
+            <option>Distribution Partnership</option>
+            <option>Contract Manufacturing</option>
+            <option>Bulk / Institutional Order</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message</label><textarea placeholder="Tell us about your requirement..."></textarea></div>
+        <button type="submit" class="btn-primary" style="border:none;cursor:pointer;justify-content:center;width:100%;">Send Enquiry →</button>
+        <p id="form-msg" style="font-size:0.82rem;color:var(--forest-light);display:none;text-align:center;margin-top:4px;">✅ Thank you! We'll get back to you within 24 hours.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrapper">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Avadh Biotech</div>
+        <p class="footer-brand-desc">Manufacturer of allopathic pharmaceutical preparations. MSME registered enterprise based in Ghaziabad, Uttar Pradesh.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#compliance">Compliance</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Organisation</div>
+        <ul class="footer-links">
+          <li><a href="#">MSME Registration</a></li>
+          <li><a href="#">Drug Licence</a></li>
+          <li><a href="#">Quality Policy</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Avadh Biotech. All rights reserved.</span>
+      <span class="footer-msme">NIC: Manufacture of Allopathic Pharmaceutical Preparations · Ghaziabad, UP 201001</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { msg.style.display = 'none'; }, 6000);
+  }
+
+  // Scroll-triggered animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .why-card, .about-stat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
